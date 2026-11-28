@@ -147,7 +147,7 @@ export async function generateMusterRollWorkbook({ calendar, rows, salaryMonthLa
       cell.alignment = { horizontal: 'center', vertical: 'middle' }
     })
 
-    excelRow.getCell(2 + dayColumnCount + 1).value = row.total
+    excelRow.getCell(2 + dayColumnCount + 1).value = row.totalLabel
 
     excelRow.eachCell({ includeEmpty: true }, (cell, colNumber) => {
       cell.border = THIN_BORDER

@@ -432,17 +432,23 @@ export function buildMusterRollData({
       return statusByDay[d.day]
     })
 
-    const total = dayStatus.reduce((sum, status) => {
+    const presentCount = dayStatus.reduce((sum, status) => {
       if (status === 'P') return sum + 1
       if (status === 'HF') return sum + 0.5
       return sum
     }, 0)
+
+    const holidayCount = dayStatus.filter((status) => status === 'H').length
+
+    const total = presentCount + holidayCount
+    const totalLabel = holidayCount > 0 ? `${presentCount} + ${holidayCount}` : String(presentCount)
 
     return {
       sr: index + 1,
       name: employee.name,
       dayStatus,
       total,
+      totalLabel,
     }
   })
 

@@ -116,7 +116,7 @@ export function generateMusterRollPdf({ calendar, rows, salaryMonthLabel }) {
     row.sr,
     row.name,
     ...row.dayStatus.map((status) => STATUS_LABEL[status] ?? status),
-    row.total,
+    row.totalLabel,
   ])
 
   autoTable(doc, {

@@ -111,9 +111,9 @@ function MusterRoll() {
     : 0
   const totalAbsentDays = result
     ? result.rows.reduce(
-        (sum, row) => sum + row.dayStatus.filter((status) => status === 'A').length,
-        0
-      )
+      (sum, row) => sum + row.dayStatus.filter((status) => status === 'A').length,
+      0
+    )
     : 0
 
   return (
@@ -397,7 +397,7 @@ function MusterRoll() {
                           </span>
                         </td>
                       ))}
-                      <td>{row.total}</td>
+                      <td>{row.totalLabel}</td>
                     </tr>
                   ))}
                 </tbody>
